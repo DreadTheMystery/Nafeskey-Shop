@@ -1,7 +1,8 @@
 const express = require("express");
 const multer = require("multer");
-const { Pool } = require("pg");
-require("dotenv").config();
+import pool from "./db.js";
+import dotenv from "dotenv";
+dotenv.config();
 const cors = require("cors");
 const path = require("path");
 const fs = require("fs");
@@ -36,8 +37,6 @@ if (!fs.existsSync("uploads")) {
 }
 
 // PostgreSQL setup
-const pool = new Pool();
-
 async function initDb() {
   // Create tables if they don't exist
   await pool.query(`
