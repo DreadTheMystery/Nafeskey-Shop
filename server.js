@@ -1,13 +1,13 @@
-const express = require("express");
-const multer = require("multer");
+import express from "express";
+import multer from "multer";
 import pool from "./db.js";
 import dotenv from "dotenv";
+import cors from "cors";
+import path from "path";
+import fs from "fs";
+import session from "express-session";
+import bcrypt from "bcryptjs";
 dotenv.config();
-const cors = require("cors");
-const path = require("path");
-const fs = require("fs");
-const session = require("express-session");
-const bcrypt = require("bcryptjs");
 
 const app = express();
 const PORT = 3000;
